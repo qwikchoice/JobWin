@@ -37,30 +37,58 @@ cd JobWin
 
 ---
 
-### Step 2 — Fill in your profile
+### Step 2 — Import your resume (auto-builds profile + templates)
 
-Open `profile.md` and replace every `[PLACEHOLDER]` with your real information:
+Open Claude Code in the JobWin folder and run the onboard agent:
 
-- Your name, contact info, LinkedIn, GitHub
-- Target roles and locations
-- Background summary and key achievements
-- Non-negotiables (minimum seniority, compensation floor, location hard filters)
+```bash
+cd JobWin
+claude
+```
+
+Then say:
+
+```
+onboard me
+```
+
+The agent will ask you to paste your resume or provide a file path. It then:
+
+1. Extracts your name, contact info, experience, skills, and achievements
+2. Asks you 6 quick questions (target roles, locations, compensation floor, non-negotiables)
+3. Shows you a preview of `profile.md` — you confirm before anything is written
+4. Pre-fills both resume templates (`TPM_Resume_Template.md` and `PM_Resume_Template.md`) with your real experience
+5. Updates the CLAUDE.md header with your name
+
+**This replaces manual placeholder editing.** You can also edit `profile.md` directly at any time.
+
+Supported resume formats: pasted text, `.md`, `.txt`. For `.docx` or `.pdf`, paste the text directly.
+
+---
+
+### Step 3 — Verify your profile
+
+Open `profile.md` and check:
+
+- Non-negotiables are set correctly (these drive hard filters in search and match)
+- Compensation floor is filled in
+- Target companies and locations match what you want
 
 This file is the single source of truth the agent uses for scoring and tailoring.
 
 ---
 
-### Step 3 — Add your resume templates
+### Step 4 — Review your resume templates
 
 Open `prep/templates/TPM_Resume_Template.md` and `prep/templates/PM_Resume_Template.md`.
 
-Replace all `[PLACEHOLDERS]` with your actual experience, companies, roles, bullets, and skills.
+These were pre-filled by the onboard agent. Review and adjust any bullets or formatting.
 
 **These files are read-only at runtime.** The agent copies them and customizes the copy — it never edits the templates directly.
 
 ---
 
-### Step 4 — Connect Indeed and Dice (Claude.ai MCPs)
+### Step 5 — Connect Indeed and Dice (Claude.ai MCPs)
 
 1. Go to [claude.ai](https://claude.ai) → Settings → Integrations
 2. Enable **Indeed** and **Dice** MCP connectors
@@ -72,7 +100,7 @@ Replace all `[PLACEHOLDERS]` with your actual experience, companies, roles, bull
 
 ---
 
-### Step 5 — Connect LinkedIn MCP (local, free)
+### Step 6 — Connect LinkedIn MCP (local, free)
 
 LinkedIn MCP uses browser automation — no API key required.
 
@@ -94,7 +122,7 @@ A Chromium window will open. Log into LinkedIn. Close the window. Done.
 
 ---
 
-### Step 6 — Connect Wellfound MCP (local, requires Chrome login)
+### Step 7 — Connect Wellfound MCP (local, requires Chrome login)
 
 Wellfound MCP intercepts GraphQL responses from Wellfound via your Chrome session.
 
@@ -129,7 +157,7 @@ Claude will call `wellfound__check_auth` and confirm your cookies are present.
 
 ---
 
-### Step 7 — Connect Apollo (optional, paid — for referral lookup)
+### Step 8 — Connect Apollo (optional, paid — for referral lookup)
 
 Apollo.io enables finding referral contacts at target companies by name, title, and email.
 
@@ -142,7 +170,7 @@ Apollo.io enables finding referral contacts at target companies by name, title, 
 
 ---
 
-### Step 8 — Customize your scoring rubric
+### Step 9 — Customize your scoring rubric
 
 Open `match/CONTEXT.md` and update the scoring rubric to match what matters for your target roles.
 
@@ -150,7 +178,7 @@ Default rubric is weighted for AI/ML PM and TPM roles. Adjust point values for y
 
 ---
 
-### Step 9 — Run your first daily search
+### Step 10 — Run your first daily search
 
 Open Claude Code in the JobWin folder:
 
@@ -175,8 +203,11 @@ Claude will execute search → match → prep in sequence, then present the revi
 JobWin/
 ├── CLAUDE.md                  # Agent routing — Claude reads this first
 ├── README.md                  # This file
-├── profile.md                 # YOUR background, targets, non-negotiables  ← fill this in
+├── profile.md                 # YOUR background, targets, non-negotiables  ← auto-built by onboard
 ├── tracker.csv                # All jobs seen, scored, actioned (auto-managed)
+│
+├── onboard/
+│   └── CONTEXT.md             # Resume import agent — run once to set up profile + templates
 │
 ├── search/
 │   └── CONTEXT.md             # Search queries, boards, dedup logic, hard filters
@@ -210,6 +241,7 @@ JobWin/
 
 | Say this | What happens |
 |----------|-------------|
+| `onboard me` | Import resume, build profile.md + resume templates automatically |
 | `run daily job search` | Full pipeline: search → match → prep → review |
 | `search for [role] jobs` | Search only, no scoring |
 | `score queued jobs` | Match/score only |
@@ -255,12 +287,11 @@ new → queued → prep → applied
 
 ## Setup Checklist
 
-- [ ] `profile.md` — all placeholders replaced with your real info
-- [ ] `prep/templates/TPM_Resume_Template.md` — your TPM resume content added
-- [ ] `prep/templates/PM_Resume_Template.md` — your PM resume content added
+- [ ] Run `onboard me` in Claude Code — auto-builds profile.md and resume templates from your resume
+- [ ] `profile.md` — review non-negotiables, compensation floor, target companies after onboard
+- [ ] `match/CONTEXT.md` — scoring rubric customized for your domain
 - [ ] `CLAUDE.md` — Indeed and Dice MCP tool IDs updated
 - [ ] `search/CONTEXT.md` — role queries and locations updated for your targets
-- [ ] `match/CONTEXT.md` — scoring rubric customized for your domain
 - [ ] LinkedIn MCP — installed via `claude mcp add` and browser login complete
 - [ ] Wellfound MCP — dependencies installed, Chrome cookies confirmed
 - [ ] Apollo (optional) — MCP tool ID added if using paid plan

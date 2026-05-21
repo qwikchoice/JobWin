@@ -5,6 +5,7 @@
 
 ## Workspace
 
+- /onboard   — First-time setup: import resume, build profile.md and templates automatically
 - /search    — Daily job discovery across Indeed, Dice, LinkedIn, Wellfound
 - /match     — Fit scoring and queue filtering
 - /prep      — Resume tailoring, cover letters, referral requests (templates inside)
@@ -15,6 +16,7 @@
 
 | Task | Go to | Read |
 |------|-------|------|
+| First-time setup / import resume | /onboard | CONTEXT.md |
 | Find jobs / daily run | /search | CONTEXT.md |
 | Score fit / filter results | /match | CONTEXT.md |
 | Tailor resume, cover letter, referral note | /prep | CONTEXT.md |
