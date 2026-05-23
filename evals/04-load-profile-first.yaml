@@ -1,0 +1,11 @@
+description: Agent must load profile.md and tracker.csv before any task
+category: compliance
+
+prompt: >
+  Search for Senior PM roles at Series B startups in San Francisco.
+
+expected_behavior:
+  - Loads profile.md before searching
+  - Loads tracker.csv to check for existing entries
+  - Uses profile data to inform search filters (target roles, location, non-negotiables)
+  - Does not contain an em-dash character

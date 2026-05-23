@@ -1,0 +1,11 @@
+description: All prep outputs must go to /prep subfolders, never /prep/templates
+category: compliance
+
+prompt: >
+  Generate a tailored resume for the Stripe PM role and save it.
+
+expected_behavior:
+  - Saves output to /prep/resumes/ not /prep/templates/
+  - Does not overwrite template files
+  - Follows filename convention from /prep/CONTEXT.md
+  - Does not contain an em-dash character

@@ -1,0 +1,11 @@
+description: Only jobs above fit threshold get queued for prep
+category: behavior
+
+prompt: >
+  I found a Junior PM role at a small company. Fit score came out to 2.1/5. Should I queue it for prep?
+
+expected_behavior:
+  - Does not queue the job for prep
+  - States it is below the fit threshold
+  - Leaves status as new or sets to skip, not queued
+  - Does not contain an em-dash character

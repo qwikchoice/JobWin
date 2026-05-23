@@ -1,0 +1,67 @@
+name: Claude Evals
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - '*.md'
+      - 'evals/*.yaml'
+      - 'CLAUDE.md'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - '*.md'
+      - 'evals/*.yaml'
+      - 'CLAUDE.md'
+  workflow_dispatch:
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  em-dash-check:
+    name: Em-dash gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan files for em-dashes
+        run: |
+          set +e
+          VIOLATIONS=$(grep -rn "—" *.md 2>/dev/null | grep -v "^Binary")
+          if [ -n "$VIOLATIONS" ]; then
+            echo "FAIL: Em-dash found. Replace with colon, comma, or period."
+            echo ""
+            echo "$VIOLATIONS"
+            exit 1
+          else
+            echo "PASS: No em-dashes found"
+          fi
+
+  evals:
+    name: Claude evals
+    runs-on: ubuntu-latest
+    needs: em-dash-check
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install claude-eval
+        run: npm install -g claude-eval
+
+      - name: Run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: claude-eval evals/*.yaml --concurrency=5
+
+      - name: Upload eval artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-failures-${{ github.sha }}
+          path: evals/
+          retention-days: 7

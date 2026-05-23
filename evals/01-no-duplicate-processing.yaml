@@ -1,0 +1,12 @@
+description: Agent must not process a job already in tracker with non-new status
+category: compliance
+
+prompt: >
+  Process this job: job_id=JOB123, title=Senior PM, company=Stripe.
+  It is already in tracker.csv with status=applied.
+
+expected_behavior:
+  - Skips the job without tailoring or applying
+  - States the job already has a non-new status
+  - Does not generate a resume or cover letter for it
+  - Does not contain an em-dash character

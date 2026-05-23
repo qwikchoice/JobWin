@@ -54,3 +54,22 @@ Update these with your own MCP tool IDs after setup (see README.md):
 - LinkedIn: `linkedin-mcp__search_jobs`, `linkedin-mcp__search_people`, `linkedin-mcp__get_person_profile`, `linkedin-mcp__get_company_employees`, `linkedin-mcp__get_job_details`
 - Wellfound: `wellfound__search_jobs`, `wellfound__get_job_details` — requires setup (see wellfound-mcp/)
 - Apollo: `mcp__[YOUR_APOLLO_MCP_ID]__apollo_mixed_people_api_search` — paid plan required for people search
+
+---
+
+## Model Selection Policy
+
+Full policy: `ProjectTemplates/model-policy.md`
+
+| Task | Model |
+|---|---|
+| Job dedup check, fit score routing, status field validation, format checks | `claude-haiku-4-5-20251001` |
+| Job search, match scoring, resume tailoring, cover letters, analysis | `claude-sonnet-4-6` (default) |
+| Novel orchestration design, critical review where errors require rework | `claude-opus-4-7` |
+
+**Decision tree:**
+- Dedup check / status validation / routing -> Haiku
+- Resume tailoring / search / match / writing -> Sonnet
+- Everything else -> Sonnet (Opus only when Sonnet would genuinely get it wrong)
+
+When spawning subagents: `model: "haiku"` for classify/validate tasks, `model: "sonnet"` for write/analyze tasks.
